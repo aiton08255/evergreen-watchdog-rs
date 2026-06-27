@@ -1,0 +1,49 @@
+[package]
+name = "evergreen-watchdog"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+authors = ["aiton08255 <ait.on.08255@gmail.com>"]
+description = "Process supervisor for long-running scheduled cycles. Internet probe with fallback, RAM-pressure pause, pluggable gates, exponential backoff."
+license = "Apache-2.0"
+repository = "https://github.com/aiton08255/evergreen-watchdog-rs"
+homepage = "https://github.com/aiton08255/evergreen-watchdog-rs"
+documentation = "https://docs.rs/evergreen-watchdog"
+readme = "README.md"
+keywords = ["watchdog", "supervisor", "cron", "scheduled-task", "backoff"]
+categories = ["command-line-utilities", "os"]
+
+[dependencies]
+racefree-filelock = { git = "https://github.com/aiton08255/racefree-filelock-rs" }
+sysinfo = { version = "0.32", default-features = false, features = ["system"] }
+log = "0.4"
+
+[dependencies.clap]
+version = "4"
+features = ["derive"]
+optional = true
+
+[dependencies.env_logger]
+version = "0.11"
+optional = true
+
+[features]
+default = ["cli"]
+# Builds the `evergreen-watchdog` binary (clap-based CLI).
+cli = ["dep:clap", "dep:env_logger"]
+
+[dev-dependencies]
+tempfile = "3"
+
+[lib]
+name = "evergreen_watchdog"
+path = "src/lib.rs"
+
+[[bin]]
+name = "evergreen-watchdog"
+path = "src/bin/cli.rs"
+required-features = ["cli"]
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"

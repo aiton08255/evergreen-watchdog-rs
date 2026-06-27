@@ -1,0 +1,70 @@
+# ===== Rust =====
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# ===== Editors / IDEs =====
+.idea/
+.vscode/
+.history/
+*.swp
+*.swo
+*~
+
+# ===== Claude Code / AI assistant metadata =====
+.claude/
+.cursor/
+.aider*
+.continue/
+.codeium/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Runtime artifacts (NEVER commit) =====
+*.pid
+*.log
+*.log.[0-9]*
+logs/
+
+# ===== SECRETS — never commit any of these =====
+.env
+.env.*
+*.env
+.envrc
+secrets/
+secret/
+credentials.json
+credentials.yaml
+credentials.yml
+*.key
+*.pem
+*.p12
+*.pfx
+*.cer
+*.crt
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+service-account*.json
+gcp-key*.json
+aws-credentials*
+.aws/
+.gcp/
+.azure/
+config.local.*
+*.local
+*-secret.*
+*-secrets.*
+
+# ===== AI/ML provider tokens =====
+.anthropic
+.openai
+.huggingface/
+
+# ===== Allow template / sample files =====
+!.env.example
+!.env.sample
